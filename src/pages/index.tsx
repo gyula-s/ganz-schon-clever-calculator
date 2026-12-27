@@ -43,8 +43,21 @@ const IndexPage = () => {
         setName(target.value);
     };
 
-    const generatePlayerName = () =>
-        name.length > 0 ? name : `Player ${Object.keys(players).length + 1}`;
+    const generatePlayerName = () => {
+        if (name.length > 0) return name;
+
+        let number = Object.keys(players).length + 1;
+        while (`Player ${number}` in players) number++;
+        return `Player ${number}`;
+    };
+
+    const removePlayer = (playerName: string) => {
+        setPlayers((prevState) =>
+            Object.fromEntries(
+                Object.entries(prevState).filter(([key]) => key !== playerName)
+            )
+        );
+    };
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -88,13 +101,14 @@ const IndexPage = () => {
         <>
             <Layout>
                 {players &&
-                    Object.keys(players).map((key, index) => {
+                    Object.keys(players).map((key) => {
                         return (
                             <Player
                                 name={key}
                                 score={players[key].score}
                                 setPlayerScore={setPlayerScore}
-                                key={`${key}${index}`}
+                                onRemove={() => removePlayer(key)}
+                                key={key}
                             />
                         );
                     })}
