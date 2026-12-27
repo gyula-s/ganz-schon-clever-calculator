@@ -28,6 +28,7 @@ interface Props extends InputHTMLAttributes<HTMLInputElement> {
     name: string;
     score: PlayerScore;
     setPlayerScore: (name: string, score: PlayerScore) => {};
+    onRemove: () => void;
     key: string;
 }
 
@@ -35,6 +36,7 @@ export const Player: React.FC<Props> = ({
     name,
     score,
     setPlayerScore,
+    onRemove,
 }: Props) => {
     const setTheScore = (colour: string, value: number) => {
         if (score[colour] !== undefined) {
@@ -51,6 +53,9 @@ export const Player: React.FC<Props> = ({
     return (
         <section>
             <p>{name}</p>
+            <button type="button" onClick={onRemove} aria-label={`Remove ${name}`}>
+                Remove
+            </button>
             <div style={{ width: "100px", display: "flex" }}>
                 {colours.map((c) => (
                     <Number
